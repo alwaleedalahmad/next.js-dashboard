@@ -37,7 +37,7 @@ export async function createInvoice(formData: FormData) {
     VALUES (${customerId}, ${amountInCents}, ${status}, ${date})
   `;
   } catch (error) {
-    return new Error(
+    throw new Error(
       "Failed to create invoice. Please try again.",
     );
   }
