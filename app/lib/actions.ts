@@ -70,7 +70,7 @@ export async function updateInvoice(
     WHERE id = ${id}
   `;
   } catch (error) {
-    return new Error(
+    throw new Error(
       "Failed to update invoice. Please try again.",
     );
   }
@@ -83,7 +83,7 @@ export async function deleteInvoice(id: string) {
   try {
     await sql`DELETE FROM invoices WHERE id = ${id}`;
   } catch (error) {
-    return new Error(
+    throw new Error(
       "Failed to delete invoice. Please try again.",
     );
   }
